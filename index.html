@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sentinela AI | Segurança Digital</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/resultado.css">
+    <link rel="stylesheet" href="css/validacao.css">
+    <link rel="stylesheet" href="css/guia.css">
+   <script src="data/treinamento.js" defer></script>
+   <script src="js/ia.js" defer></script>
+   <script src="js/script.js" defer></script>
+   <script src="js/historico.js" defer></script>
+   <script src="js/resultado.js" defer></script>
+   <script src="tests/validacao.js" defer></script>
+   <script src="tests/testeFinal.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Sentinela<span>AI</span></h2>
+            <p>Segurança Digital</p>
+        </div>
+
+        <nav class="menu">
+            <a href="#dashboard" class="ativo">Dashboard</a>
+            <a href="#analisador">Analisador</a>
+            <a href="#historico">Histórico</a>
+            <a href="#guia">Guia educativo</a>
+            <a href="#validacao">Avaliação técnica</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Projeto educacional</p>
+            <small>Sentinela AI - 2026</small>
+        </div>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header class="cabecalho">
+            <div>
+                <h1>Central de segurança</h1>
+                <p>Inteligência artificial aplicada à segurança digital.</p>
+            </div>
+        </header>
+
+        <section id="dashboard">
+
+            <h2>Visão geral</h2>
+
+            <div class="indicadores">
+
+                <div class="card">
+                    <p>Total de análises</p>
+                    <h2 id="total">0</h2>
+                </div>
+
+                <div class="card">
+                    <p>Alto risco</p>
+                    <h2 id="alto" class="vermelho">0</h2>
+                </div>
+
+                <div class="card">
+                    <p>Médio risco</p>
+                    <h2 id="medio" class="amarelo">0</h2>
+                </div>
+
+                <div class="card">
+                    <p>Baixo risco</p>
+                    <h2 id="baixo" class="verde">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+        
+<section class="painel painel-estatisticas">
+
+    <h2>Distribuição dos níveis de risco</h2>
+
+    <p>Estatísticas das análises realizadas.</p>
+
+    <div class="area-graficos">
+
+        <div class="grafico-circular" id="graficoCircular">
+
+            <div class="centro-grafico">
+                <strong id="totalGrafico">0</strong>
+                <span>Análises</span>
+            </div>
+
+        </div>
+
+        <div class="distribuicao">
+
+            <div class="item-grafico">
+                <div class="legenda-grafico">
+                    <span>Alto risco</span>
+                    <strong id="percentualAlto">0%</strong>
+                </div>
+
+                <div class="barra-fundo">
+                    <div id="barraAlto"
+                        class="barra barra-alta"></div>
+                </div>
+            </div>
+
+            <div class="item-grafico">
+                <div class="legenda-grafico">
+                    <span>Médio risco</span>
+                    <strong id="percentualMedio">0%</strong>
+                </div>
+
+                <div class="barra-fundo">
+                    <div id="barraMedio"
+                        class="barra barra-media"></div>
+                </div>
+            </div>
+
+            <div class="item-grafico">
+                <div class="legenda-grafico">
+                    <span>Baixo risco</span>
+                    <strong id="percentualBaixo">0%</strong>
+                </div>
+
+                <div class="barra-fundo">
+                    <div id="barraBaixo"
+                        class="barra barra-baixa"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+ 
+
+        <section id="analisador" class="painel">
+
+            <h2>Analisador inteligente</h2>
+
+            <p>
+                Insira uma mensagem ou URL para identificar
+                possíveis sinais de golpes digitais.
+            </p>
+
+            <label for="mensagem">Conteúdo para análise</label>
+
+            <textarea id="mensagem"
+                placeholder="Cole uma mensagem ou URL suspeita aqui..."
+                maxlength="5000"></textarea>
+
+            <small id="contador">0 / 5000 caracteres</small>
+
+            <div class="botoes">
+                <button id="btnAnalisar">
+                    Analisar conteúdo
+                </button>
+
+                <button id="btnLimpar" class="secundario">
+                    Limpar
+                </button>
+            </div>
+
+            <div id="resultado" aria-live="polite"></div>
+
+        </section>
+
+        <section id="historico" class="painel">
+
+            <div class="cabecalho-historico">
+
+        <h2>Histórico de análises</h2>
+
+             <button class="btn-excluir"
+               onclick="limparHistorico()">
+               Limpar histórico
+            </button>
+
+          </div>
+
+          <div id="listaHistorico">
+         <p>Nenhuma análise realizada.</p>
+    </div>
+
+</section>
+          <section id="validacao" class="painel">
+
+    <h2>Avaliação de desempenho</h2>
+
+       <p>
+           Avaliação experimental do sistema de
+           classificação híbrida.
+       </p>
+
+         <button onclick="executarValidacao()"
+           style="margin-top: 20px;">
+           Executar testes
+         </button>
+
+         <div id="resultadoValidacao"></div>
+
+         <button onclick="executarTesteFinal()"
+             style="margin-top: 20px;">
+              Executar testes finais
+         </button>
+
+<div id="resultadoTesteFinal"></div>
+
+        </section>
+       
+<section id="guia" class="painel">
+
+    <div class="guia-cabecalho">
+        <span class="guia-etiqueta">
+            EDUCAÇÃO DIGITAL
+        </span>
+
+        <h2>Central de segurança digital</h2>
+
+        <p>
+            Conhecimento é a sua primeira linha de defesa.
+            Aprenda a identificar riscos e proteger suas informações.
+        </p>
+    </div>
+
+    <div class="guia-grid">
+
+        <article class="guia-card">
+            <span class="guia-icone azul">01</span>
+
+            <h3>Phishing</h3>
+
+            <p>
+                Tentativa de enganar pessoas para obter
+                informações pessoais, financeiras ou
+                credenciais de acesso.
+            </p>
+
+            <small>
+                Confirme sempre a identidade do remetente.
+            </small>
+        </article>
+
+        <article class="guia-card">
+            <span class="guia-icone roxo">02</span>
+
+            <h3>Engenharia social</h3>
+
+            <p>
+                Manipulação psicológica utilizada para
+                induzir pessoas a tomar decisões sem
+                verificar as informações recebidas.
+            </p>
+
+            <small>
+                Evite tomar decisões sob pressão.
+            </small>
+        </article>
+
+        <article class="guia-card">
+            <span class="guia-icone amarelo">03</span>
+
+            <h3>Golpes financeiros</h3>
+
+            <p>
+                Fraudes relacionadas a pagamentos,
+                transferências e solicitações de dinheiro
+                de origem desconhecida.
+            </p>
+
+            <small>
+                Confirme o destinatário antes de pagar.
+            </small>
+        </article>
+
+        <article class="guia-card">
+            <span class="guia-icone vermelho">04</span>
+
+            <h3>Links suspeitos</h3>
+
+            <p>
+                Endereços eletrônicos que podem levar
+                o usuário a páginas fraudulentas ou
+                conteúdos prejudiciais.
+            </p>
+
+            <small>
+                Não acesse links de procedência duvidosa.
+            </small>
+        </article>
+
+        <article class="guia-card">
+            <span class="guia-icone verde">05</span>
+
+            <h3>Proteção de contas</h3>
+
+            <p>
+                Utilize senhas diferentes para cada conta
+                e habilite a autenticação em dois fatores
+                sempre que possível.
+            </p>
+
+            <small>
+                Nunca compartilhe códigos de acesso.
+            </small>
+        </article>
+
+        <article class="guia-card">
+            <span class="guia-icone azul">06</span>
+
+            <h3>Privacidade digital</h3>
+
+            <p>
+                Proteja seus documentos, informações
+                pessoais e dados financeiros contra
+                compartilhamentos indevidos.
+            </p>
+
+            <small>
+                Evite divulgar informações sensíveis.
+            </small>
+        </article>
+
+    </div>
+
+    <div class="guia-protecao">
+
+        <h3>O que fazer diante de uma mensagem suspeita?</h3>
+
+        <ol>
+            <li>Não clique em links ou anexos desconhecidos.</li>
+            <li>Não forneça senhas ou códigos de acesso.</li>
+            <li>Verifique a identidade do remetente.</li>
+            <li>Confirme a solicitação por canais oficiais.</li>
+            <li>Denuncie mensagens fraudulentas na plataforma.</li>
+            <li>Procure ajuda caso tenha compartilhado dados.</li>
+        </ol>
+
+    </div>
+
+    <div class="guia-faq">
+
+        <h3>Perguntas frequentes</h3>
+
+        <details>
+            <summary>O que é phishing?</summary>
+
+            <p>
+                É uma forma de fraude digital que busca
+                enganar pessoas para obter informações
+                ou induzir ações prejudiciais.
+            </p>
+        </details>
+
+        <details>
+            <summary>HTTPS garante que um site é seguro?</summary>
+
+            <p>
+                Não. HTTPS protege a comunicação entre
+                o navegador e o site, mas não garante
+                que o responsável pelo site seja confiável.
+            </p>
+        </details>
+
+        <details>
+            <summary>O Sentinela AI abre os links analisados?</summary>
+
+            <p>
+                Não. O sistema realiza uma análise local
+                da estrutura dos endereços, sem acessar
+                as páginas correspondentes.
+            </p>
+        </details>
+
+        <details>
+            <summary>A inteligência artificial pode errar?</summary>
+
+            <p>
+                Sim. O modelo utiliza uma base experimental
+                de treinamento e pode produzir falsos
+                positivos e falsos negativos.
+            </p>
+        </details>
+
+        <details>
+            <summary>Minhas mensagens ficam armazenadas?</summary>
+
+            <p>
+                O histórico do Sentinela AI registra
+                somente a data, a pontuação e a classificação
+                das análises no navegador.
+                O conteúdo original não é salvo pelo sistema.
+            </p>
+        </details>
+
+        <details>
+            <summary>O que fazer se eu cair em um golpe?</summary>
+
+            <p>
+                Interrompa o contato com o remetente.
+                Procure ajuda de uma pessoa de confiança,
+                entre em contato com a instituição envolvida
+                pelos canais oficiais e proteja as contas
+                que possam ter sido comprometidas.
+            </p>
+        </details>
+
+    </div>
+
+    <div class="guia-aviso">
+
+        <strong>Importante</strong>
+
+        <p>
+            O Sentinela AI é uma ferramenta educativa e
+            experimental. Não substitui antivírus,
+            profissionais de segurança ou verificações
+            oficiais de identidade e reputação.
+        </p>
+
+    </div>
+
+</section>
+
+
+        <footer>
+            <p>
+                Sentinela AI - Ferramenta educativa de apoio
+                à identificação de riscos digitais.
+            </p>
+            <p>
+                A análise não garante que um conteúdo seja seguro.
+            </p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
